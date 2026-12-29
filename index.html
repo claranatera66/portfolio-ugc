@@ -485,6 +485,17 @@ form .cn-bouton{grid-column:1/-1}
 .mail a{color:var(--blanc);font-weight:700}
 @media(max-width:900px){.brief .in{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.collab{display:block;background:var(--orange);color:var(--charbon);overflow:hidden;text-decoration:none;border-block:3px solid var(--charbon);padding:clamp(14px,2vw,24px) 0}
+.collab .tr{display:flex;width:max-content;align-items:center;gap:clamp(22px,3vw,44px);animation:collab 22s linear infinite}
+.collab span{font:400 clamp(30px,4.6vw,64px)/1 var(--acc);white-space:nowrap;color:var(--creme);-webkit-text-stroke:2px var(--charbon);paint-order:stroke fill}
+.collab i{font-style:normal;font-size:clamp(24px,3vw,40px);color:var(--charbon)}
+.collab:hover .tr{animation-play-state:paused}
+.collab:hover span{color:var(--jaune)}
+@keyframes collab{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.collab .tr{animation:none}}
+</style>
+<a class="collab" href="#brief" aria-label="Et si on travaillait ensemble ? Envoyer un brief"><div class="tr" aria-hidden="true"><span>Et si on travaillait ensemble ?</span><i aria-hidden="true">✺</i><span>Et si on travaillait ensemble ?</span><i aria-hidden="true">✺</i><span>Et si on travaillait ensemble ?</span><i aria-hidden="true">✺</i><span>Et si on travaillait ensemble ?</span><i aria-hidden="true">✺</i><span>Et si on travaillait ensemble ?</span><i aria-hidden="true">✺</i><span>Et si on travaillait ensemble ?</span><i aria-hidden="true">✺</i><span>Et si on travaillait ensemble ?</span><i aria-hidden="true">✺</i><span>Et si on travaillait ensemble ?</span><i aria-hidden="true">✺</i><span>Et si on travaillait ensemble ?</span><i aria-hidden="true">✺</i><span>Et si on travaillait ensemble ?</span><i aria-hidden="true">✺</i><span>Et si on travaillait ensemble ?</span><i aria-hidden="true">✺</i><span>Et si on travaillait ensemble ?</span><i aria-hidden="true">✺</i></div></a>
 <section class="band brief" id="brief">
   <div class="in">
     <div>
