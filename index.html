@@ -560,7 +560,9 @@ textarea{min-height:140px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--orange);outline:none}
 form .cn-bouton{grid-column:1/-1}
 #ok{grid-column:1/-1}
-#ok[hidden]{display:none}
+#ok[hidden],#sent[hidden],form [hidden]{display:none!important}
+#sent{grid-column:1/-1;font-size:18px;padding:24px 26px}
+form{align-content:start}
 .okrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .okrow .second{color:var(--charbon)}
 .mail{margin-top:22px;font-size:18px}
@@ -609,7 +611,9 @@ form .cn-bouton{grid-column:1/-1}
       <p class="lead">Je vous réponds sous 2 jours ouvrés avec un devis et les questions utiles pour cadrer la vidéo. J'ai hâte de découvrir votre projet et de vous accompagner !</p>
       <p class="mail">Ou directement : <a href="mailto:contact@cncommunication.fr">contact@cncommunication.fr</a></p>
     </div>
-    <form id="form">
+    <form id="form" name="brief" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="brief"><input type="hidden" id="f-subject" name="subject" value="Nouveau brief UGC">
+      <p hidden><label>Ne pas remplir<input name="bot-field"></label></p>
       <label>Marque<input id="f-brand" name="brand" required autocomplete="organization"></label>
       <label>Email<input id="f-mail" name="email" type="email" required autocomplete="email"></label>
       <label class="full">Produit ou lien<input id="f-prod" name="product" placeholder="https://"></label>
@@ -617,8 +621,9 @@ form .cn-bouton{grid-column:1/-1}
       <label>Usage<select id="f-use" name="usage"><option>Réseaux sociaux (organique)</option><option>Publicités</option><option>Les deux</option></select></label>
       <label class="full">Date de diffusion souhaitée<input id="f-date" name="date" type="date"></label>
       <label class="full">Votre message<textarea id="f-msg" name="message" placeholder="Objectif, cible, points à dire absolument..."></textarea></label>
-      <button class="cn-bouton" type="submit">Envoyer mon brief</button>
-      <div id="ok" class="cn-astuce" role="status" hidden><strong>Dernière étape : l'envoi</strong>Votre brief est prêt. Envoyez-le à <b>contact@cncommunication.fr</b> en un clic, ou copiez-le dans votre messagerie.<span class="okrow"><a class="cn-bouton" id="mailto" href="mailto:contact@cncommunication.fr">Ouvrir ma messagerie</a><button class="cn-bouton second" id="copyBrief" type="button">Copier le brief</button></span></div>
+      <button class="cn-bouton" id="sendBtn" type="submit">Envoyer mon brief</button>
+      <div id="sent" class="cn-astuce" role="status" hidden><strong>Merci, votre brief est bien envoyé !</strong>Je reviens vers vous sous 2 jours ouvrés.</div>
+      <div id="ok" class="cn-astuce" role="status" hidden><strong>L'envoi n'a pas fonctionné</strong>Pas de souci : envoyez votre brief à <b>contact@cncommunication.fr</b> en un clic, ou copiez-le dans votre messagerie.<span class="okrow"><a class="cn-bouton" id="mailto" href="mailto:contact@cncommunication.fr">Ouvrir ma messagerie</a><button class="cn-bouton second" id="copyBrief" type="button">Copier le brief</button></span></div>
     </form>
   </div>
 </section>
@@ -805,10 +810,14 @@ $('packs').innerHTML=packs.map(k=>`<div class="pack${k.hi?' hi':''} rv">${k.hi?`
 $('packs').addEventListener('click',e=>{const a=e.target.closest('a[data-pack]');if(a)$('f-pack').value=a.dataset.pack});
 
 let briefTxt='';
-$('form').addEventListener('submit',e=>{e.preventDefault();const g=id=>$(id).value.trim();
+$('form').addEventListener('submit',async e=>{e.preventDefault();const g=id=>$(id).value.trim();
+ $('f-subject').value='Nouveau brief UGC : '+g('f-brand');
  briefTxt=[`Marque : ${g('f-brand')}`,`Email : ${g('f-mail')}`,`Produit : ${g('f-prod')}`,`Offre : ${g('f-pack')}`,`Usage : ${g('f-use')}`,`Diffusion souhaitée : ${g('f-date')}`,'',g('f-msg')].join('\n');
  $('mailto').href='mailto:contact@cncommunication.fr?subject='+encodeURIComponent('Brief UGC - '+g('f-brand'))+'&body='+encodeURIComponent(briefTxt);
- $('ok').hidden=false;$('ok').scrollIntoView({block:'nearest'})});
+ const btn=$('sendBtn');btn.disabled=true;btn.textContent='Envoi en cours...';
+ try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(e.target)).toString()});
+  if(!r.ok)throw 0;e.target.querySelectorAll('label,#sendBtn').forEach(x=>x.hidden=true);$('ok').hidden=true;$('sent').hidden=false;$('sent').scrollIntoView({block:'nearest'})}
+ catch(_){btn.disabled=false;btn.textContent='Envoyer mon brief';$('ok').hidden=false;$('ok').scrollIntoView({block:'nearest'})}});
 $('copyBrief').addEventListener('click',e=>{navigator.clipboard.writeText(briefTxt).then(()=>{e.target.textContent='Brief copié'}).catch(()=>{e.target.textContent='Copie impossible, sélectionnez le texte du formulaire'})});
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
