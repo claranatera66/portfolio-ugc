@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clara Natera, créatrice UGC en France | Portfolio vidéo</title>
+<title>Créatrice UGC à Perpignan | Clara Natera, vidéos UGC pour les marques</title>
 <link rel="canonical" href="https://ugc.cncommunication.fr/">
 <meta name="claude:search" content="Portfolio de créatrice UGC en une page : vitrine de vidéos à toucher en haut de page, logos des marques, vidéos filtrables par univers, compteurs animés, petit générateur de hooks dans un téléphone, offres et tarifs, étapes de travail et formulaire de brief. Fonds olive et crème, touches d'orange, soulignés dessinés à la main. Aussi appelé media kit, site vitrine ou book de créatrice de contenu.">
-<meta name="description" content="Clara Natera, créatrice UGC en France. Vidéos pour plus de 50 marques, script, tournage et montage, offres claires et brief en ligne.">
-<meta property="og:title" content="Clara Natera, créatrice UGC">
+<meta name="description" content="Clara Natera, créatrice UGC à Perpignan. Vidéos UGC pour les marques partout en France : script, tournage et montage, pour vos réseaux et vos publicités. Plus de 50 marques accompagnées.">
+<meta property="og:title" content="Clara Natera, créatrice UGC à Perpignan">
 <meta property="og:description" content="Vidéos UGC pour plus de 50 marques. Découvrez mes vidéos, construisez votre hook et envoyez votre brief.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ugc.cncommunication.fr/">
 <meta property="og:image" content="https://ugc.cncommunication.fr/img/clara-cuisine.jpg">
 <meta property="og:locale" content="fr_FR">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Clara Natera","url":"https://ugc.cncommunication.fr/","image":"https://ugc.cncommunication.fr/img/clara-cuisine.jpg","jobTitle":"Créatrice de contenu UGC","knowsLanguage":["fr","en","es"],"worksFor":{"@type":"Organization","name":"CN Communication"},"address":{"@type":"PostalAddress","addressLocality":"Perpignan","addressCountry":"FR"},"sameAs":["https://www.instagram.com/cncommunicationugc/","https://www.tiktok.com/@clara.communication.ugc"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Clara Natera","url":"https://ugc.cncommunication.fr/","image":"https://ugc.cncommunication.fr/img/clara-cuisine.jpg","jobTitle":"Créatrice UGC","knowsLanguage":["fr","en","es"],"worksFor":{"@type":"Organization","name":"CN Communication"},"address":{"@type":"PostalAddress","addressLocality":"Perpignan","addressRegion":"Occitanie","addressCountry":"FR"},"areaServed":{"@type":"Country","name":"France"},"sameAs":["https://www.instagram.com/cncommunicationugc/","https://www.tiktok.com/@clara.communication.ugc"]}</script>
 <script>document.documentElement.classList.add('js')</script>
 <style>
 @font-face{font-family:"Glacial Indifference";src:url(fonts/GlacialIndifference-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -76,11 +76,13 @@ nav .cn-bouton{white-space:nowrap;min-height:44px;padding:8px 20px;font-size:16p
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.45) 100%)}
 .hero-txt{position:absolute;left:0;right:0;bottom:clamp(36px,7vh,80px);text-align:center;padding:0 16px}
-.hero h1.hero-name{position:relative;display:inline-block;font:400 clamp(58px,10vw,180px)/1 var(--acc);color:var(--creme);margin:0;letter-spacing:.01em;transform:rotate(-3deg);white-space:nowrap;z-index:0}
+.hero h1.hero-h{font-size:inherit;max-width:none;margin:0;font-weight:inherit;line-height:inherit}
+.hero-h .hero-role{display:block}
+.hero .hero-name{position:relative;display:inline-block;font:400 clamp(58px,10vw,180px)/1 var(--acc);color:var(--creme);margin:0;letter-spacing:.01em;transform:rotate(-3deg);white-space:nowrap;z-index:0}
 .hero-name::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;-webkit-text-stroke:clamp(10px,1.6vw,26px) var(--of);color:var(--of);text-shadow:0 clamp(6px,.8vw,12px) 0 var(--of)}
 .hero-role{margin:clamp(14px,2vw,24px) 0 0;font-size:clamp(16px,1.7vw,22px);font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--blanc);text-shadow:0 2px 10px rgba(0,0,0,.55)}
 .hero-role span{text-transform:none;letter-spacing:0;margin-left:10px;opacity:.95}
-@media(max-width:700px){.hero{height:calc(100svh - 64px)}.hero h1.hero-name{white-space:normal;font-size:clamp(58px,19vw,110px)}.hero-role span{display:block;margin:6px 0 0}}
+@media(max-width:700px){.hero{height:calc(100svh - 64px)}.hero .hero-name{white-space:normal;font-size:clamp(58px,19vw,110px)}.hero-role span{display:block;margin:6px 0 0}}
 .intro{background:var(--olive);color:var(--blanc);text-align:center;overflow:hidden;padding-bottom:clamp(48px,6vw,80px)}
 .intro .sub{font-size:clamp(17px,1.8vw,20px);margin:18px auto 0;max-width:46ch;color:var(--creme)}
 .intro .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
@@ -112,8 +114,7 @@ nav .cn-bouton{white-space:nowrap;min-height:44px;padding:8px 20px;font-size:16p
   <video class="hero-bg" id="heroBg" autoplay muted loop playsinline preload="auto" poster="v/hero-bande.jpg" aria-hidden="true"></video>
   <div class="hero-veil"></div>
   <div class="hero-txt">
-    <h1 class="hero-name" data-t="Clara Natera">Clara Natera</h1>
-    <p class="hero-role">Créatrice UGC, vidéos et photos <span>📍 Perpignan (66)</span></p>
+    <h1 class="hero-h"><span class="hero-name" data-t="Clara Natera">Clara Natera</span><span class="hero-role">Créatrice UGC, vidéos et photos <span>📍 Perpignan (66)</span></span></h1>
   </div>
 </header>
 <section class="band intro">
@@ -566,6 +567,27 @@ form .cn-bouton{grid-column:1/-1}
 .mail a{color:var(--blanc);font-weight:700}
 @media(max-width:900px){.brief .in{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.faq .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:start}
+.faq details{background:var(--blanc);border:1px solid var(--creme);border-radius:18px;padding:18px 22px;margin-bottom:12px;box-shadow:0 8px 22px rgba(52,50,50,.06)}
+.faq summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--orange);font-size:26px;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:12px 0 0;font-size:16px}
+@media(max-width:900px){.faq .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band faq" id="faq">
+  <div class="in">
+    <div>
+      <p class="lab">Questions fréquentes</p>
+      <h2 class="rv">Travailler avec une créatrice UGC à Perpignan</h2>
+    </div>
+    <div><details class="rv"><summary>C'est quoi, une créatrice UGC&nbsp;?</summary><p>Une créatrice UGC tourne des vidéos pour le compte des marques, dans le style naturel des contenus que publient les clients sur les réseaux. La marque les diffuse ensuite sur ses propres comptes ou en publicité.</p></details><details class="rv"><summary>Vous travaillez seulement avec des marques de Perpignan&nbsp;?</summary><p>Non. Je suis créatrice UGC à Perpignan, mais je travaille avec des marques et des agences partout en France. Vous m'envoyez le produit, je tourne, et je vous livre les vidéos à distance.</p></details><details class="rv"><summary>Combien coûte une vidéo UGC&nbsp;?</summary><p>Une vidéo avec un hook coûte 250 € HT, et les packs démarrent à 280 € HT. Les droits organiques sont toujours inclus. Le détail est dans la partie Offres, plus haut.</p></details><details class="rv"><summary>Je peux utiliser les vidéos en publicité&nbsp;?</summary><p>Oui. On ajoute des droits publicitaires, d'un mois à un an. Leur durée est écrite noir sur blanc avant le tournage.</p></details><details class="rv"><summary>Vous écrivez le script&nbsp;?</summary><p>Oui, si vous n'en avez pas, je vous propose le mien avec un ou plusieurs hooks. Si vous avez déjà un script, je le relis avec vous. Dans les deux cas, on valide ensemble avant le tournage.</p></details><details class="rv"><summary>En combien de temps je reçois mes vidéos&nbsp;?</summary><p>Sous 5 jours, à compter de la validation du script, de l'acompte et de la réception du produit s'il y en a. Chaque vidéo comprend 2 retours.</p></details></div>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "C'est quoi, une créatrice UGC ?", "acceptedAnswer": {"@type": "Answer", "text": "Une créatrice UGC tourne des vidéos pour le compte des marques, dans le style naturel des contenus que publient les clients sur les réseaux. La marque les diffuse ensuite sur ses propres comptes ou en publicité."}}, {"@type": "Question", "name": "Vous travaillez seulement avec des marques de Perpignan ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Je suis créatrice UGC à Perpignan, mais je travaille avec des marques et des agences partout en France. Vous m'envoyez le produit, je tourne, et je vous livre les vidéos à distance."}}, {"@type": "Question", "name": "Combien coûte une vidéo UGC ?", "acceptedAnswer": {"@type": "Answer", "text": "Une vidéo avec un hook coûte 250 € HT, et les packs démarrent à 280 € HT. Les droits organiques sont toujours inclus. Le détail est dans la partie Offres, plus haut."}}, {"@type": "Question", "name": "Je peux utiliser les vidéos en publicité ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. On ajoute des droits publicitaires, d'un mois à un an. Leur durée est écrite noir sur blanc avant le tournage."}}, {"@type": "Question", "name": "Vous écrivez le script ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, si vous n'en avez pas, je vous propose le mien avec un ou plusieurs hooks. Si vous avez déjà un script, je le relis avec vous. Dans les deux cas, on valide ensemble avant le tournage."}}, {"@type": "Question", "name": "En combien de temps je reçois mes vidéos ?", "acceptedAnswer": {"@type": "Answer", "text": "Sous 5 jours, à compter de la validation du script, de l'acompte et de la réception du produit s'il y en a. Chaque vidéo comprend 2 retours."}}]}</script>
+
 <style>
 .collab{display:block;background:var(--orange);color:var(--charbon);overflow:hidden;text-decoration:none;border-block:3px solid var(--charbon);padding:clamp(14px,2vw,24px) 0}
 .collab .tr{display:flex;width:max-content;align-items:center;gap:clamp(22px,3vw,44px);animation:collab 22s linear infinite}
